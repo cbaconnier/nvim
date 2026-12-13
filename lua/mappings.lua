@@ -52,6 +52,7 @@ map("n", "<leader>?", function()
     "   <leader>fm   format",
     "   gcc  gc      toggle comment (line / visual selection)",
     "   ggVGy        copy whole file",
+    "   gx           open link under cursor (browser)",
     "   <C-e>        buffers",
   }
 
