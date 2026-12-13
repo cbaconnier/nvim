@@ -241,6 +241,22 @@ return {
   },
 
   {
+    "CRAG666/code_runner.nvim",
+    cmd = { "RunCode", "RunFile", "RunProject", "RunClose" },
+    opts = {
+      mode = "term",
+      focus = false, -- keep the cursor in the code
+      term = { position = "bot", size = 15 },
+      before_run_filetype = function()
+        vim.cmd "silent update"
+      end,
+      filetype = {
+        php = "php",
+      },
+    },
+  },
+
+  {
     "kristijanhusak/vim-dadbod-ui",
     dependencies = {
       { "tpope/vim-dadbod", lazy = true },
