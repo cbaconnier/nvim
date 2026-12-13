@@ -23,6 +23,65 @@ map("n", "<leader>i", vim.show_pos)
 -- vim.api.nvim_set_keymap("i", "<C-é>", "<Plug>(copilot-previous)", { silent = true })
 -- vim.api.nvim_set_keymap("i", "<C-à>", "<Plug>(copilot-next)", { silent = true })
 
+-- Memo
+map("n", "<leader>?", function()
+  local lines = {
+    " CODE",
+    "   K            signature / doc under cursor",
+    "   <C-s>        signature while typing (insert mode)",
+    "   gd           go to definition      <C-o> come back",
+    "   grr          references",
+    "   grn          rename",
+    "   gra          code action",
+    "   <leader>pm   phpactor menu",
+    "",
+    " ERRORS",
+    "   ]d  [d       next / previous diagnostic",
+    "   <C-w>d       full diagnostic message",
+    "   <leader>ds   list all diagnostics",
+    "",
+    " COMPLETION",
+    "   <C-Space>    open menu",
+    "   <C-n> <C-p>  next / previous",
+    "   <CR>         accept            <C-e> close",
+    "",
+    " RUN / EDIT",
+    "   <leader><CR> save + run php file",
+    "   <leader><BS> close output + stop the script",
+    "   <C-w>o       keep only the current window",
+    "   <leader>fm   format",
+    "   gcc  gc      toggle comment (line / visual selection)",
+    "   ggVGy        copy whole file",
+    "   <C-e>        buffers",
+  }
+
+  local width = 0
+  for _, line in ipairs(lines) do
+    width = math.max(width, #line)
+  end
+
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+  vim.bo[buf].modifiable = false
+  vim.bo[buf].bufhidden = "wipe"
+
+  vim.api.nvim_open_win(buf, true, {
+    relative = "editor",
+    width = width + 2,
+    height = #lines,
+    row = math.floor((vim.o.lines - #lines) / 2),
+    col = math.floor((vim.o.columns - width - 2) / 2),
+    style = "minimal",
+    border = "rounded",
+    title = " Memo ",
+    title_pos = "center",
+  })
+
+  for _, key in ipairs { "q", "<Esc>", "<leader>?" } do
+    map("n", key, "<cmd>close<CR>", { buffer = buf, nowait = true })
+  end
+end, { desc = "Shortcuts memo" })
+
 -- Telescope live grep args
 vim.keymap.set("n", "<leader>fg", function()
   require("telescope").extensions.live_grep_args.live_grep_args()
