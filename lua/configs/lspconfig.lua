@@ -59,6 +59,15 @@ for name, opts in pairs(servers) do
   vim.lsp.enable(name)
 end
 
+-- show errors inline
+vim.diagnostic.config {
+  severity_sort = true,
+  underline = true,
+  update_in_insert = false,
+  virtual_text = { spacing = 2, prefix = "●", source = "if_many" },
+  float = { border = "rounded", source = true },
+}
+
 -- refresh the LSP diagnostic loclist on save (when open)
 vim.api.nvim_create_autocmd("BufWritePost", {
   callback = function()
