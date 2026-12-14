@@ -32,6 +32,22 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
   end,
 })
 
+-- Enable regex syntax under treesitter; see neovim/neovim#38818
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(ev)
+    vim.schedule(function()
+      local buf = ev.buf
+      if not vim.api.nvim_buf_is_valid(buf) then
+        return
+      end
+      local bo = vim.bo[buf]
+      if bo.syntax == "" and bo.indentexpr ~= "" and vim.treesitter.highlighter.active[buf] then
+        bo.syntax = bo.filetype
+      end
+    end)
+  end,
+})
+
 vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave", "InsertLeave" }, {
   callback = function(ev)
     if vim.bo[ev.buf].modified and vim.bo[ev.buf].buftype == "" and vim.api.nvim_buf_get_name(ev.buf) ~= "" then
