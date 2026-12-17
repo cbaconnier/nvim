@@ -54,6 +54,14 @@ map("n", "<leader>?", function()
     "   ggVGy        copy whole file",
     "   gx           open link under cursor (browser)",
     "   <C-e>        buffers",
+    "",
+    " FILES",
+    "   :PhpactorMoveFile   move php file (updates namespace + references)",
+    "   u                   move / rename in NvimTree (full path)",
+    "   x  p                cut / paste in NvimTree",
+    "   m  bmv              mark files, then move them in NvimTree",
+    "   m  bd               mark files, then delete them in NvimTree",
+    "   d                   delete file under cursor in NvimTree",
   }
 
   local width = 0
